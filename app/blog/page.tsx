@@ -9,7 +9,7 @@ import { Calendar, User, ArrowRight } from "lucide-react"
 export default function BlogPage() {
   const posts = [
     {
-      title: "The Future of Web Development in 2024",
+      title: "The Future of Web Development in 2025",
       excerpt: "Explore the latest trends and technologies shaping the future of web development.",
       image: "/placeholder.svg?height=300&width=400",
       author: "Justice Lithane",

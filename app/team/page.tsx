@@ -58,7 +58,7 @@ export default function TeamPage() {
             Our <span className="bg-gradient-to-r from-teal-600 to-red-500 bg-clip-text text-transparent">Team</span>
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Meet the talented professionals and advisors who make SparkleSmart Technologies exceptional
+            Meet the talented professionals and advisors who make JKL Technologies exceptional
           </p>
         </div>
       </section>
@@ -139,7 +139,7 @@ export default function TeamPage() {
                   <Shield className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">Cybersecurity</h3>
-                <p className="text-gray-600 text-sm">20+ years of security expertise</p>
+                <p className="text-gray-600 text-sm">3+ years of security expertise</p>
               </CardContent>
             </Card>
 
@@ -189,7 +189,7 @@ export default function TeamPage() {
           </p>
           <div className="grid md:grid-cols-2 gap-8 mt-12">
             <div className="text-center">
-              <div className="text-4xl font-bold text-teal-600 mb-2">20+</div>
+              <div className="text-4xl font-bold text-teal-600 mb-2">3+</div>
               <div className="text-gray-600 font-medium">Years Combined Experience</div>
             </div>
             <div className="text-center">
