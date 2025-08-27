@@ -1,7 +1,7 @@
+
 "use client"
 
 import type React from "react"
-
 import { useState, useRef } from "react"
 import Link from "next/link"
 import {
@@ -18,6 +18,12 @@ import {
   Mail,
   Phone,
 } from "lucide-react"
+import { createClient } from "@supabase/supabase-js"
+
+// ✅ Initialize Supabase (better: move this to supabaseClient.ts and import it)
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL as string
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string
+const supabase = createClient(supabaseUrl, supabaseAnonKey)
 
 // Simple inline components to avoid import issues
 function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
@@ -322,6 +328,7 @@ function Footer() {
 // Main component
 export default function CiscoLearningPage() {
   const enrollFormRef = useRef<HTMLDivElement>(null)
+  const [loading, setLoading] = useState(false)
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -332,17 +339,6 @@ export default function CiscoLearningPage() {
     motivation: "",
     terms: false,
   })
-
-  const handleEnrollClick = (courseId: string) => {
-    setFormData((prev) => ({ ...prev, course: courseId }))
-    enrollFormRef.current?.scrollIntoView({ behavior: "smooth" })
-  }
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    alert("Enrollment submitted successfully! We will contact you soon.")
-    console.log("Form submitted:", formData)
-  }
 
   const courseCategories = [
     {
@@ -749,6 +745,58 @@ export default function CiscoLearningPage() {
   ]
 
   const allCourses = courseCategories.flatMap((c) => c.courses).map((c) => ({ id: c.id, title: c.title }))
+
+  const handleEnrollClick = (courseId: string) => {
+    setFormData((prev) => ({ ...prev, course: courseId }))
+    enrollFormRef.current?.scrollIntoView({ behavior: "smooth" })
+  }
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value, type, checked } = e.target as HTMLInputElement
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }))
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setLoading(true)
+
+    try {
+      const { error } = await supabase.from("enrollments").insert([
+        {
+          first_name: formData.firstName,
+          last_name: formData.lastName,
+          email: formData.email,
+          phone: formData.phone,
+          course: formData.course,
+          experience: formData.experience,
+          motivation: formData.motivation,
+          terms: formData.terms,
+        },
+      ])
+
+      if (error) throw error
+
+      alert("✅ Enrollment submitted successfully! We will contact you soon.")
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        course: "",
+        experience: "",
+        motivation: "",
+        terms: false,
+      })
+    } catch (err: any) {
+      console.error(err.message)
+      alert("❌ Something went wrong. Please try again.")
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <div className="bg-white">
